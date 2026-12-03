@@ -1,0 +1,1 @@
+<?php require 'config.php'; require_login(); header('Location: '.(is_staff()?'dashboard.php':'catalog.php')); exit; ?>

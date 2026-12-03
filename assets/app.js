@@ -1,0 +1,5 @@
+document.querySelectorAll('[data-confirm]').forEach(a=>a.addEventListener('click',e=>{if(!confirm(a.dataset.confirm))e.preventDefault()}));
+document.querySelectorAll('[data-filter]').forEach(input=>input.addEventListener('input',()=>{const table=document.querySelector(input.dataset.filter);const q=input.value.toLowerCase();table.querySelectorAll('tbody tr').forEach(row=>row.style.display=row.innerText.toLowerCase().includes(q)?'':'none')}));
+const search=document.getElementById('catalogSearch'), category=document.getElementById('categoryFilter'), grid=document.getElementById('catalogGrid');
+function filterBooks(){if(!grid)return;let shown=0;grid.querySelectorAll('.book-card').forEach(card=>{let ok=card.dataset.title.includes((search?.value||'').toLowerCase())&&(!category?.value||card.dataset.category===category.value);card.style.display=ok?'':'none';if(ok)shown++});document.getElementById('noBooks').classList.toggle('hidden',shown!==0)}
+search?.addEventListener('input',filterBooks);category?.addEventListener('change',filterBooks);

@@ -1,0 +1,6 @@
+<?php
+require 'config.php'; require_role('anggota'); $title='Riwayat Saya'; $page='history';
+$q=$pdo->prepare("SELECT p.*,b.judul,d.jumlah FROM peminjaman p JOIN detail_pinjam d ON d.id_pinjam=p.id_pinjam JOIN buku b ON b.id_buku=d.id_buku WHERE p.id_anggota=? ORDER BY p.id_pinjam DESC");$q->execute([$_SESSION['user']['id_anggota']]);$rows=$q->fetchAll();require 'partials/header.php';?>
+<div class="page-heading"><div><div class="eyebrow">AKUN ANGGOTA</div><h1>Riwayat Peminjaman</h1><p>Pantau buku yang sedang kamu pinjam dan riwayat pengembalian.</p></div></div>
+<div class="panel table-wrap"><table><thead><tr><th>Buku</th><th>Tanggal Pinjam</th><th>Batas Kembali</th><th>Status</th><th>Denda</th></tr></thead><tbody><?php foreach($rows as $r):?><tr><td><b><?=e($r['judul'])?></b></td><td><?=$r['tanggal_pinjam']?></td><td><?=$r['tanggal_kembali']?></td><td><span class="status <?=$r['status']==='dipinjam'?'warning':'success'?>"><?=e(ucfirst($r['status']))?></span></td><td><?=rupiah($r['denda'])?></td></tr><?php endforeach;?><?php if(!$rows):?><tr><td colspan="5" class="empty">Kamu belum memiliki riwayat peminjaman.</td></tr><?php endif;?></tbody></table></div>
+<?php require 'partials/footer.php';?>

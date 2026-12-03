@@ -1,0 +1,9 @@
+<?php
+require 'config.php'; require_login(); $title='E-Catalog Buku'; $page='catalog';
+$cats=$pdo->query("SELECT * FROM kategori ORDER BY nama_kategori")->fetchAll();
+$books=$pdo->query("SELECT b.*,k.nama_kategori FROM buku b LEFT JOIN kategori k ON b.id_kategori=k.id_kategori ORDER BY b.judul")->fetchAll();
+require 'partials/header.php';?>
+<div class="catalog-hero"><div><div class="eyebrow light">TEMUKAN BACAAN FAVORITMU</div><h1>Jelajahi dunia<br><em>melalui buku.</em></h1><p>Temukan koleksi buku perpustakaan sekolah dengan mudah.</p></div><div class="book-stack"><span>▤</span><span>▤</span><span>▤</span></div></div>
+<div class="catalog-tools"><div><h2>Katalog Buku</h2><p class="muted">Pilih buku yang ingin kamu baca.</p></div><input class="search-input large" id="catalogSearch" placeholder="⌕  Cari judul atau penulis..."><select id="categoryFilter"><option value="">Semua kategori</option><?php foreach($cats as $c):?><option value="<?=e($c['nama_kategori'])?>"><?=e($c['nama_kategori'])?></option><?php endforeach;?></select></div>
+<div class="book-grid" id="catalogGrid"><?php foreach($books as $b):?><article class="book-card" data-title="<?=e(strtolower($b['judul'].' '.$b['penulis']))?>" data-category="<?=e($b['nama_kategori']??'')?>"><div class="book-cover cover-<?=($b['id_buku']%5)+1?>"><span><?=e(strtoupper(substr($b['judul'],0,1)))?></span><small><?=e($b['nama_kategori']??'KOLEKSI')?></small></div><div class="book-info"><span class="book-category"><?=e($b['nama_kategori']??'Umum')?></span><h3><?=e($b['judul'])?></h3><p><?=e($b['penulis'])?></p><div class="book-bottom"><span class="stock-label <?=$b['stok']>0?'available':'unavailable'?>"><?=$b['stok']>0?'Tersedia':'Stok habis'?></span><small><?=e($b['tahun'])?></small></div></div></article><?php endforeach;?></div><div id="noBooks" class="empty hidden">Buku tidak ditemukan.</div>
+<?php require 'partials/footer.php';?>

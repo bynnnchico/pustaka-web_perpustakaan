@@ -1,0 +1,263 @@
+/* TEMA BIRU TUA, HITAM, DAN PUTIH */
+
+:root {
+    --navy: #0b1f3a;
+    --blue: #123b68;
+    --ink: #101418;
+    --muted: #667085;
+    --line: #e1e6ed;
+    --bg: #f4f6f9;
+    --white: #ffffff;
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+}
+
+/* SIDEBAR */
+.sidebar {
+    background: #0b1f3a;
+    border-right: 1px solid #183653;
+    color: #fff;
+}
+
+.side-brand {
+    color: #fff;
+}
+
+.side-brand small {
+    color: #b8c5d5;
+}
+
+.brand-mark {
+    background: #fff;
+    color: #0b1f3a;
+    box-shadow: 0 6px 14px #0003;
+}
+
+.brand-dot {
+    color: #9bbce0;
+}
+
+.side-label {
+    color: #9fb0c5;
+}
+
+.nav-link {
+    color: #c5d0de;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #183b60;
+    color: #fff;
+    box-shadow: inset 3px 0 #fff;
+}
+
+.sidebar .mini-user {
+    border-top-color: #29415d;
+}
+
+.mini-user small {
+    color: #b8c5d5;
+}
+
+.avatar {
+    background: #dce8f5;
+    color: #0b1f3a;
+}
+
+.logout {
+    color: #ffb4b4;
+}
+
+/* HEADER */
+.topbar {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+
+.crumb {
+    color: #667085;
+}
+
+.top-user {
+    color: #475467;
+}
+
+/* DASHBOARD */
+.welcome {
+    background: linear-gradient(110deg, #0b1f3a, #174a78);
+    color: #fff;
+}
+
+.welcome p {
+    color: #d9e5f1;
+}
+
+.eyebrow.light {
+    color: #b9cde2;
+}
+
+/* CARD DAN PANEL */
+.panel,
+.stat-card,
+.quick-card,
+.book-card,
+.filter-bar {
+    background: #fff;
+    border-color: var(--line);
+}
+
+.stat-card strong,
+.section-head h2,
+.catalog-tools h2,
+.page-heading h1,
+.form-panel h3 {
+    color: #101418;
+}
+
+.stat-card span,
+.muted,
+.page-heading p {
+    color: #667085;
+}
+
+.blue,
+.purple,
+.orange,
+.green,
+.stat-icon.red,
+.quick-icon {
+    background: #e8eef5;
+    color: #123b68;
+}
+
+/* TOMBOL */
+.btn.primary {
+    background: #0b1f3a;
+    color: #fff;
+    box-shadow: 0 4px 10px #0b1f3a30;
+}
+
+.btn.primary:hover {
+    background: #173b60;
+}
+
+.btn.ghost {
+    background: #eef1f5;
+    color: #344054;
+}
+
+/* FORM */
+input,
+select {
+    background: #fff;
+    color: #101418;
+    border-color: #d8dee8;
+}
+
+input:focus,
+select:focus {
+    border-color: #174a78;
+    box-shadow: 0 0 0 3px #174a7818;
+}
+
+/* TABEL */
+th {
+    background: #f1f3f6;
+    color: #475467;
+}
+
+td {
+    color: #475467;
+}
+
+td b {
+    color: #101418;
+}
+
+.action-link,
+.text-link,
+.book-category {
+    color: #123b68;
+}
+
+/* KATALOG BUKU */
+.catalog-hero {
+    background: linear-gradient(110deg, #080f19, #0b1f3a);
+    color: #fff;
+}
+
+.catalog-hero h1 em {
+    color: #a9c6e4;
+}
+
+.book-cover,
+.cover-2,
+.cover-3,
+.cover-4,
+.cover-5 {
+    background: linear-gradient(145deg, #244d75, #0b1f3a);
+}
+
+.book-stack span,
+.book-stack span:nth-child(2),
+.book-stack span:nth-child(3) {
+    background: #173b60;
+}
+
+.book-info h3 {
+    color: #101418;
+}
+
+/* HALAMAN LOGIN */
+.login-body {
+    background: linear-gradient(
+        135deg,
+        #e8edf3,
+        #fff 52%,
+        #dce5ef
+    );
+}
+
+.login-brand {
+    color: #0b1f3a;
+}
+
+.login-card {
+    background: #fff;
+    border-color: #e1e6ed;
+}
+
+.demo-login {
+    background: #f1f3f6;
+    color: #667085;
+}
+
+.demo-login b {
+    color: #344054;
+}
+
+.demo-login code {
+    color: #123b68;
+}
+
+/* NOTIFIKASI */
+.notice-panel {
+    background: #eef2f6;
+    border-color: #d7e0ea;
+}
+
+.notice-books span {
+    background: #fff;
+    border-color: #d7e0ea;
+    color: #243b53;
+}
+
+/* FOOTER */
+.footer {
+    color: #7b8796;
+    border-color: var(--line);
+}

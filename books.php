@@ -1,0 +1,19 @@
+<?php
+require 'config.php'; require_staff(); $title='Data Buku'; $page='books'; $msg='';
+if(isset($_GET['hapus'])){ $q=$pdo->prepare("DELETE FROM buku WHERE id_buku=?"); try{$q->execute([(int)$_GET['hapus']]);$msg='Buku berhasil dihapus.';}catch(Throwable $e){$msg='Buku tidak dapat dihapus karena sudah tercatat dalam transaksi.';} }
+if($_SERVER['REQUEST_METHOD']==='POST'){
+ $id=(int)($_POST['id_buku']??0); $data=[(int)$_POST['id_kategori'],trim($_POST['judul']),trim($_POST['penulis']),trim($_POST['penerbit']),($_POST['tahun']?:null),trim($_POST['rak']),max(0,(int)$_POST['stok'])];
+ if($id){$q=$pdo->prepare("UPDATE buku SET id_kategori=?,judul=?,penulis=?,penerbit=?,tahun=?,rak=?,stok=? WHERE id_buku=?");$q->execute([...$data,$id]);}
+ else{$q=$pdo->prepare("INSERT INTO buku(id_kategori,judul,penulis,penerbit,tahun,rak,stok) VALUES(?,?,?,?,?,?,?)");$q->execute($data);}
+ $msg='Data buku berhasil disimpan.';
+}
+$edit=null;if(isset($_GET['edit'])){$q=$pdo->prepare("SELECT * FROM buku WHERE id_buku=?");$q->execute([(int)$_GET['edit']]);$edit=$q->fetch();}
+$cats=$pdo->query("SELECT * FROM kategori ORDER BY nama_kategori")->fetchAll();
+$books=$pdo->query("SELECT b.*,k.nama_kategori FROM buku b LEFT JOIN kategori k ON b.id_kategori=k.id_kategori ORDER BY b.id_buku DESC")->fetchAll();
+require 'partials/header.php'; ?>
+<div class="page-heading"><div><div class="eyebrow">MASTER DATA</div><h1>Data Buku</h1><p>Kelola koleksi buku yang tersedia di perpustakaan.</p></div><span class="count-pill"><?=$pdo->query("SELECT COUNT(*) FROM buku")->fetchColumn()?> koleksi</span></div>
+<?php if($msg): ?><div class="alert success"><?=$msg?></div><?php endif; ?>
+<div class="panel form-panel"><h3><?=$edit?'Ubah data buku':'Tambah buku baru'?></h3><form method="post" class="form-grid"><input type="hidden" name="id_buku" value="<?=e($edit['id_buku']??'')?>"><div><label>Judul buku</label><input name="judul" required value="<?=e($edit['judul']??'')?>" placeholder="Masukkan judul buku"></div><div><label>Penulis</label><input name="penulis" required value="<?=e($edit['penulis']??'')?>" placeholder="Nama penulis"></div><div><label>Kategori</label><select name="id_kategori"><option value="">Pilih kategori</option><?php foreach($cats as $c): ?><option value="<?=$c['id_kategori']?>" <?=($edit['id_kategori']??'')==$c['id_kategori']?'selected':''?>><?=e($c['nama_kategori'])?></option><?php endforeach;?></select></div><div><label>Penerbit</label><input name="penerbit" value="<?=e($edit['penerbit']??'')?>"></div><div><label>Tahun terbit</label><input type="number" name="tahun" min="1900" max="2100" value="<?=e($edit['tahun']??'')?>"></div><div><label>Rak</label><input name="rak" value="<?=e($edit['rak']??'')?>" placeholder="Contoh: A-01"></div><div><label>Stok</label><input type="number" name="stok" min="0" value="<?=e($edit['stok']??0)?>"></div><div class="form-actions"><button class="btn primary">Simpan buku</button><?php if($edit): ?><a class="btn ghost" href="books.php">Batal</a><?php endif;?></div></form></div>
+<div class="section-head"><div><h2>Daftar koleksi</h2><p class="muted">Seluruh buku yang terdaftar.</p></div><input class="search-input" data-filter="#bookTable" placeholder="Cari buku..."></div>
+<div class="panel table-wrap"><table id="bookTable"><thead><tr><th>Judul Buku</th><th>Penulis</th><th>Kategori</th><th>Rak</th><th>Stok</th><th>Aksi</th></tr></thead><tbody><?php foreach($books as $b): ?><tr><td><b><?=e($b['judul'])?></b><small class="cell-sub"><?=e($b['penerbit'])?> · <?=e($b['tahun'])?></small></td><td><?=e($b['penulis'])?></td><td><?=e($b['nama_kategori']??'-')?></td><td><?=e($b['rak'])?></td><td><span class="stock"><?=$b['stok']?></span></td><td><a class="action-link" href="?edit=<?=$b['id_buku']?>">Edit</a> <a class="action-link danger-text" data-confirm="Hapus buku ini?" href="?hapus=<?=$b['id_buku']?>">Hapus</a></td></tr><?php endforeach;?></tbody></table></div>
+<?php require 'partials/footer.php'; ?>

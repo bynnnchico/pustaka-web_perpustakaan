@@ -1,0 +1,1 @@
+</div><footer class="footer">© 2026 Pustaka — Sistem Manajemen Perpustakaan & E-Catalog</footer></main></div><script src="assets/app.js"></script></body></html>
